@@ -234,7 +234,7 @@ fn mm_per_px(proj: &Proj, c: Vec3) -> Option<f64> {
     let u = view.any_perp().normalized()?;
     let (a, b) = (proj.to_screen(c)?, proj.to_screen(c + u)?);
     let px = f64::from(a.distance(b));
-    (px > 1e-9).then(|| 1.0 / px)
+    (px > 1e-9).then_some(1.0 / px)
 }
 
 fn snap(v: f64, step: f64, free: bool) -> f64 {
