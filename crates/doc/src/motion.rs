@@ -37,7 +37,7 @@ impl StudyKey {
         }
         self.points.windows(2).find_map(|w| {
             let (a, b) = (w.first()?, w.get(1)?);
-            (step >= a.0 && step <= b.0).then(|| if b.0 - a.0 < 1e-12 { b.1 } else { a.1 + (b.1 - a.1) * (step - a.0) / (b.0 - a.0) })
+            (step >= a.0 && step <= b.0).then_some(if b.0 - a.0 < 1e-12 { b.1 } else { a.1 + (b.1 - a.1) * (step - a.0) / (b.0 - a.0) })
         })
     }
 }

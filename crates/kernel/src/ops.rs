@@ -116,7 +116,7 @@ fn overlap(
                 hit += 1;
             }
         }
-        (n >= 50).then(|| hit as f64 / n as f64)
+        (n >= 50).then_some(hit as f64 / n as f64)
     };
     Some((frac(b, ib, ia)?, frac(a, ia, ib)?))
 }
